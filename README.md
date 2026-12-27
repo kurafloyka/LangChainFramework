@@ -69,6 +69,8 @@ npx @modelcontextprotocol/inspector npx tsx mcp-servers/pati-kafe-mcp-server.ts
 
 ## Örnekler
 
+Her örneğin ayrıntılı açıklaması: [docs/ornekler-ozeti.md](docs/ornekler-ozeti.md)
+
 | # | Dosya | Konu | Öne çıkan API |
 |---|-------|------|---------------|
 | 01 | `01-llm-invoke.ts` | Modeli doğrudan çağırma | `ChatOllama.invoke` |
