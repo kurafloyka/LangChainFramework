@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { MemoryVectorStore } from "@langchain/classic/vectorstores/memory";
 import { PDFLoader } from "@langchain/community/document_loaders/fs/pdf";
 import { ChatOllama, OllamaEmbeddings } from "@langchain/ollama";

@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { ChatOllama } from "@langchain/ollama";
 import { createAgent, createMiddleware, PIIDetectionError, piiMiddleware, tool } from "langchain";
 import { z } from "zod";

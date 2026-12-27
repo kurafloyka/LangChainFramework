@@ -1,14 +1,14 @@
-# LangChain Framework – 16 örneğin özeti
+# LangChain Framework – 17 örneğin özeti
 
 27 Ara 2026
 
 ## Giriş
 
-Proje, LangChain.js v1 ile agent geliştirmeyi 16 numaralı ve bağımsız çalışan TypeScript örneğiyle anlatır: basit bir model çağrısından başlar, RAG ve MCP'yi birleştiren uçtan uca bir asistanla biter. Her örnek bir öncekinin üzerine tek bir kavram ekler.
+Proje, LangChain.js v1 ile agent geliştirmeyi 17 numaralı TypeScript örneğiyle anlatır: basit bir model çağrısından başlar, RAG ve MCP'yi birleştiren uçtan uca bir asistana ulaşır ve bu asistanı LangGraph Studio'da görsel olarak çalıştırmayla biter. Her örnek bir öncekinin üzerine tek bir kavram ekler.
 
 - **Senaryo:** Tüm örnekler kurgusal bir kedi kafesi olan Pati Kafe üzerine kuruludur (çalışma saatleri, menü, kediler, rezervasyon).
 - **Modeller:** Hepsi yerelde Ollama ile çalışır (`http://localhost:11434`). Sohbet için `qwen3:14b`, küçük model olarak `gemma4:12b`, embedding için `bge-m3` kullanılır. API anahtarı gerekmez.
-- **Çalıştırma:** `npx tsx <dosya>.ts`
+- **Çalıştırma:** `npx tsx <dosya>.ts` (17 hariç: o örnek `npx langgraphjs dev` ile çalışır)
 - **Kaynak:** [github.com/kurafloyka/LangChainFramework](https://github.com/kurafloyka/LangChainFramework)
 
 ## Temeller (01–06)
@@ -110,6 +110,16 @@ Son iki örnek, tool'ları ayrı bir MCP server'a taşır ve önceki tüm parça
 
 Tek bir soruda agent önce belgede fiyatı arar, hesaplar, tarihi bulur, yer kontrol eder ve rezervasyonu oluşturur. `afterModel` hook'u olan bir doğrulama middleware'i, modelin "rezervasyon yapıldı" deyip tool çağırmamasını veya hesaplanan toplamı cevaba yazmamasını yakalar. Bu durumda düzeltme mesajı ekleyip `jumpTo: "model"` ile modeli en fazla 2 kez yeniden çalıştırır.
 
+## LangGraph Studio (17)
+
+Son örnek yeni bir agent yazmaz; 16'daki agent'ı bir sunucuda çalıştırıp tarayıcıdan izlemeyi gösterir.
+
+### 17 – Agent'ı LangGraph Studio'da çalıştırma
+
+`17-langgraph-studio-agent.ts`, 16'daki tool'ların aynısıyla (`search_documents`, `calculate_total` ve MCP tool'ları) bir agent kurar, ama soruları kendisi sormaz: agent'ı `export const agent` ile dışarı verir. Proje kökündeki `langgraph.json`, bu export'u `pati_kafe` adıyla tanımlar. `npx langgraphjs dev` komutu dosyayı yükleyip agent'ı `http://localhost:2024` adresinde bir API olarak sunar; LangGraph Studio (smith.langchain.com, ücretsiz LangSmith hesabıyla) bu sunucuya bağlanır. Studio'da graph görünümü, her adımdaki mesajlar ve tool çağrıları ile konuşma geçmişi (thread'ler) incelenebilir.
+
+Yeni kavram human-in-the-loop'tur: `humanInTheLoopMiddleware`, `create_reservation` çalışmadan önce agent'ı durdurur (interrupt). Kullanıcı Studio'da rezervasyon bilgilerini görür ve onaylar (approve), değiştirir (edit) ya da reddeder (reject). Diğer tool'lar onay beklemeden çalışır. Interrupt için gereken kalıcılığı dev sunucusu sağladığından koda checkpointer verilmez. Kurulum ve çalıştırma adımları README'nin "17 – LangGraph Studio" bölümündedir.
+
 ## Özet tablo
 
 | # | Konu | Öne çıkan API | Veri / kaynak |
@@ -130,3 +140,4 @@ Tek bir soruda agent önce belgede fiyatı arar, hesaplar, tarihi bulur, yer kon
 | 14 | Word belgeleri | `DocxLoader` | 2 DOCX |
 | 15 | MCP tool'ları | `MCPAdapter` (stdio) | MCP server, 5 tool |
 | 16 | Agentic RAG + MCP + doğrulama | `afterModel`, `jumpTo` | 3 PDF, 2 DOCX, MCP |
+| 17 | LangGraph Studio + rezervasyon onayı | `langgraph.json`, `humanInTheLoopMiddleware` | 3 PDF, 2 DOCX, MCP |

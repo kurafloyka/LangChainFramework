@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { ChatOllama } from "@langchain/ollama";
 
 // 01-llm-invoke.ts: modeli doğrudan çağırma (llm.invoke)

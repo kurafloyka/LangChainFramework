@@ -1,0 +1,8 @@
+{
+  "node_version": "20",
+  "dependencies": ["."],
+  "graphs": {
+    "pati_kafe": "./17-langgraph-studio-agent.ts:agent"
+  },
+  "env": ".env"
+}

@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { Document } from "@langchain/core/documents";
 import { ChatOllama, OllamaEmbeddings } from "@langchain/ollama";
 import { createAgent, tool } from "langchain";

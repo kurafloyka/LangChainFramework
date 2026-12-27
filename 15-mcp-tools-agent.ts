@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { MCPAdapter } from "@langchain/mcp-adapters";
 import { ChatOllama } from "@langchain/ollama";
 import { AIMessage, createAgent } from "langchain";

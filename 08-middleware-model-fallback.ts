@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { MemorySaver } from "@langchain/langgraph";
 import { ChatOllama } from "@langchain/ollama";
 import {

@@ -1,3 +1,4 @@
+import "dotenv/config";
 import path from "node:path";
 import { DirectoryLoader } from "@langchain/classic/document_loaders/fs/directory";
 import { MemoryVectorStore } from "@langchain/classic/vectorstores/memory";
